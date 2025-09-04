@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Інсталяція та Деінсталяція ПЗ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: Я створив односторінковий додаток з навігацією по вкладках ("Основи", "Процес Встановлення", "Деінсталяція", "Важливі Аспекти"). Ця структура перетворює лінійний матеріал на інтерактивний посібник, дозволяючи користувачам вільно переходити між темами. У розділі "Процес Встановлення" є інтерактивний перемикач для порівняння встановлення ОС та програм, що робить навчання більш динамічним та наочним. Цей підхід обрано для покращення залучення та полегшення засвоєння інформації. -->
+    <!-- Visualization & Content Choices: Замість статичних списків я використав картки та візуально розділені блоки для представлення інформації. Ключова інтеракція — перемикач "ОС / Програми", який динамічно змінює контент, щоб порівняти процеси. Це дозволяє користувачеві активно взаємодіяти з матеріалом. Для важливих приміток використано виділені блоки з іконками. Графіки не потрібні, оскільки дані текстові. Мета — зробити навчальний матеріал менш монотонним. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f4; /* stone-100 */
+            color: #1c1917; /* stone-900 */
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active {
+            border-color: #0d9488; /* teal-600 */
+            color: #0d9488;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            background-color: #0d9488;
+            color: white;
+        }
+        .tab-button:not(.active) {
+            background-color: #e7e5e4; /* stone-200 */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-stone-800">Посібник з Програмного Забезпечення</h1>
+            <p class="mt-2 text-lg text-stone-600">Все, що потрібно знати про інсталяцію та деінсталяцію</p>
+        </header>
+
+        <nav class="flex justify-center border-b border-stone-300 mb-8">
+            <a href="#basics" class="nav-link active text-lg font-medium py-3 px-4 md:px-6 cursor-pointer">Основи</a>
+            <a href="#process" class="nav-link text-lg font-medium py-3 px-4 md:px-6 cursor-pointer">Процес Встановлення</a>
+            <a href="#uninstall" class="nav-link text-lg font-medium py-3 px-4 md:px-6 cursor-pointer">Деінсталяція</a>
+            <a href="#notes" class="nav-link text-lg font-medium py-3 px-4 md:px-6 cursor-pointer">Важливі Аспекти</a>
+        </nav>
+
+        <main>
+            <section id="basics" class="content-section active">
+                <div class="text-center mb-8">
+                     <h2 class="text-3xl font-bold text-stone-800 mb-2">Вступ до інсталяції</h2>
+                     <p class="text-stone-600">Цей розділ пояснює фундаментальні поняття процесу встановлення програм, хто його виконує та які інструменти для цього використовуються в різних операційних системах. </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card">
+                        <h3 class="text-2xl font-semibold mb-3 text-teal-700">Що таке інсталяція?</h3>
+                        <p class="text-stone-700 leading-relaxed">Це процес встановлення програмного забезпечення на комп'ютер кінцевого користувача, під час якого файли програми копіюються на пристрій та налаштовується її коректна робота в системі.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-2xl font-semibold mb-3 text-teal-700">Хто виконує інсталяцію?</h3>
+                        <p class="text-stone-700 leading-relaxed">Спеціальна програма — <strong class="font-semibold text-stone-800">пакетний менеджер</strong>, що є частиною операційної системи. Він керує встановленням, оновленням та видаленням програм. </p>
+                        <div class="mt-4 pt-4 border-t border-stone-200">
+                           <h4 class="font-semibold text-stone-800">Приклади пакетних менеджерів:</h4>
+                           <ul class="list-disc list-inside mt-2 text-stone-600 space-y-1">
+                               <li><span class="font-mono bg-stone-100 px-2 py-1 rounded">RPM, APT</span> (для Linux)</li>
+                               <li><span class="font-mono bg-stone-100 px-2 py-1 rounded">Windows Installer</span> (для Windows)</li>
+                               <li><span class="font-mono bg-stone-100 px-2 py-1 rounded">App Store</span> (для macOS)</li>
+                           </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="process" class="content-section">
+                <div class="text-center mb-8">
+                     <h2 class="text-3xl font-bold text-stone-800 mb-2">Процес Встановлення</h2>
+                     <p class="text-stone-600">Тут ви можете порівняти процеси встановлення операційної системи та звичайних програм, дізнатись про типи інсталяції та побачити, де шукати встановлені додатки.</p>
+                </div>
+
+                <div class="flex justify-center mb-8">
+                    <div class="inline-flex rounded-lg shadow-sm">
+                        <button id="os-tab" class="tab-button active py-2 px-6 rounded-l-lg font-medium">Операційна система</button>
+                        <button id="app-tab" class="tab-button py-2 px-6 rounded-r-lg font-medium">Програми</button>
+                    </div>
+                </div>
+
+                <div id="os-content">
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="card">
+                           <h3 class="text-xl font-semibold mb-2 text-teal-700">1. Дистрибутив</h3>
+                           <p>Для інсталяції ОС потрібен інсталяційний пакет, який називається дистрибутивом.</p>
+                        </div>
+                         <div class="card">
+                           <h3 class="text-xl font-semibold mb-2 text-teal-700">2. Налаштування</h3>
+                           <p>Програма встановлення запитує дозвіл та пропонує обрати диск, мову та регіональні стандарти.</p>
+                        </div>
+                         <div class="card">
+                           <h3 class="text-xl font-semibold mb-2 text-teal-700">3. Системний диск</h3>
+                           <p>Диск, на який встановлено операційну систему, називається системним.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="app-content" class="hidden">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="card lg:col-span-2">
+                           <h3 class="text-xl font-semibold mb-2 text-teal-700">Запуск інсталяції</h3>
+                           <p>Більшість програм мають власний файл інсталяції. Зазвичай він має назву: </p>
+                           <ul class="list-disc list-inside mt-2 text-stone-600 space-y-1">
+                               <li><strong class="text-stone-800">Windows:</strong> <span class="font-mono bg-stone-100 px-2 py-1 rounded">Setup.exe</span> або <span class="font-mono bg-stone-100 px-2 py-1 rounded">Install.exe</span></li>
+                               <li><strong class="text-stone-800">Linux:</strong> <span class="font-mono bg-stone-100 px-2 py-1 rounded">INSTALL.sh</span> або файли <span class="font-mono bg-stone-100 px-2 py-1 rounded">.deb</span></li>
+                               <li><strong class="text-stone-800">macOS:</strong> Файли <span class="font-mono bg-stone-100 px-2 py-1 rounded">.dmg</span> або <span class="font-mono bg-stone-100 px-2 py-1 rounded">.pkg</span></li>
+                           </ul>
+                        </div>
+                        <div class="card lg:col-span-2">
+                           <h3 class="text-xl font-semibold mb-2 text-teal-700">Результат</h3>
+                           <p>Після встановлення ярлик для запуску програми з'являється:</p>
+                           <ul class="list-disc list-inside mt-2 text-stone-600 space-y-1">
+                               <li><strong class="text-stone-800">Windows:</strong> Меню <span class="font-semibold">Пуск → Усі програми</span></li>
+                               <li><strong class="text-stone-800">Linux:</strong> <span class="font-semibold">Панель запуску</span> або <span class="font-semibold">Центр програмного забезпечення</span></li>
+                               <li><strong class="text-stone-800">macOS:</strong> <span class="font-semibold">Launchpad</span> або <span class="font-semibold">папка "Програми"</span></li>
+                           </ul>
+                        </div>
+                        <div class="card md:col-span-2 lg:col-span-4">
+                           <h3 class="text-xl font-semibold mb-3 text-teal-700">Варіанти установки</h3>
+                           <div class="grid sm:grid-cols-3 gap-4">
+                               <div>
+                                   <h4 class="font-bold text-stone-800">Повний</h4>
+                                   <p class="text-sm text-stone-600">Встановлює усі компоненти та можливості програми. Займає найбільше місця на диску.</p>
+                               </div>
+                               <div>
+                                   <h4 class="font-bold text-stone-800">Типовий</h4>
+                                   <p class="text-sm text-stone-600">Рекомендований варіант. Встановлює основні компоненти, займає менше місця.</p>
+                               </div>
+                               <div>
+                                   <h4 class="font-bold text-stone-800">Вибірковий</h4>
+                                   <p class="text-sm text-stone-600">Дозволяє користувачу самостійно обрати, які компоненти програми встановлювати.</p>
+                               </div>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="uninstall" class="content-section">
+                <div class="text-center mb-8">
+                     <h2 class="text-3xl font-bold text-stone-800 mb-2">Деінсталяція програм</h2>
+                     <p class="text-stone-600">Дізнайтеся, чому не можна просто видаляти папку з програмою та як правильно і безпечно видаляти непотрібне програмне забезпечення з вашого комп'ютера. </p>
+                </div>
+                 <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card border-l-4 border-amber-500">
+                        <h3 class="text-2xl font-semibold mb-3 text-amber-700">Чому не можна просто видалити папку?</h3>
+                        <p class="text-stone-700 leading-relaxed">Під час інсталяції програма вносить зміни до системних файлів та реєстру. Просте видалення папки залишає ці "сліди", що може призвести до помилок в роботі операційної системи та займати місце на диску.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-2xl font-semibold mb-3 text-teal-700">Правильний процес</h3>
+                        <p class="text-stone-700 leading-relaxed">Потрібно використовувати спеціальну програму деінсталяції або системну утиліту для видалення програм:</p>
+                        <div class="mt-4 pt-4 border-t border-stone-200">
+                           <ul class="space-y-2 text-stone-600">
+                               <li><strong class="text-stone-800">Для Windows:</strong><br> <span class="font-mono text-sm">Панель керування → Програми та компоненти</span></li>
+                               <li><strong class="text-stone-800">Для Linux Ubuntu:</strong><br> <span class="font-mono text-sm">Панель запуску → Центр програмного забезпечення</span></li>
+                               <li><strong class="text-stone-800">Для macOS:</strong><br> Перетягнути іконку програми у "Смітник" або видалити через Launchpad.</li>
+                           </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="notes" class="content-section">
+                <div class="text-center mb-8">
+                     <h2 class="text-3xl font-bold text-stone-800 mb-2">Важливі Аспекти</h2>
+                     <p class="text-stone-600">Цей розділ містить ключові поради та зауваження щодо прав доступу, сумісності програм та портативних додатків, які варто знати кожному користувачеві.</p>
+                </div>
+                <div class="space-y-6">
+                    <div class="card">
+                         <h3 class="text-xl font-semibold mb-2">🔑 Права адміністратора</h3>
+                         <p>Інсталювати та деінсталювати програми може тільки користувач з правами адміністратора. Це міра безпеки для захисту системних файлів. </p>
+                    </div>
+                    <div class="card">
+                         <h3 class="text-xl font-semibold mb-2">📦 Програми без інсталяції (Portable)</h3>
+                         <p>Деякі програми не вимагають установки. Вони працюють одразу після копіювання своїх файлів у будь-яку папку. Для видалення такої програми достатньо просто видалити її папку.</p>
+                    </div>
+                    <div class="card">
+                         <h3 class="text-xl font-semibold mb-2">⚙️ Сумісність програм</h3>
+                         <p>Програма, розроблена для однієї ОС (наприклад, Windows), не працюватиме в іншій (наприклад, Linux чи macOS). Завжди перевіряйте сумісність. Для старих програм у Windows можна спробувати режим сумісності (<span class="font-mono text-sm">Властивості → Сумісність</span>).</p>
+                    </div>
+                     <div class="card bg-teal-50 border-l-4 border-teal-500">
+                         <h3 class="text-xl font-semibold text-teal-800 mb-2">💡 Ключове правило</h3>
+                         <p class="text-teal-700">Перед тим, як купити або встановити програму, <strong class="font-semibold">завжди перевіряйте системні вимоги</strong> до комп’ютера та операційної системи.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            const osTab = document.getElementById('os-tab');
+            const appTab = document.getElementById('app-tab');
+            const osContent = document.getElementById('os-content');
+            const appContent = document.getElementById('app-content');
+
+            function showSection(hash) {
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.hash === hash);
+                });
+                contentSections.forEach(section => {
+                    section.classList.toggle('active', '#' + section.id === hash);
+                });
+            }
+            
+            const initialHash = window.location.hash || '#basics';
+            showSection(initialHash);
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    history.pushState(null, null, targetId);
+                    showSection(targetId);
+                });
+            });
+
+            window.addEventListener('popstate', () => {
+                showSection(window.location.hash || '#basics');
+            });
+
+            osTab.addEventListener('click', () => {
+                osTab.classList.add('active');
+                appTab.classList.remove('active');
+                osContent.style.display = 'block';
+                appContent.style.display = 'none';
+            });
+
+            appTab.addEventListener('click', () => {
+                appTab.classList.add('active');
+                osTab.classList.remove('active');
+                appContent.style.display = 'block';
+                osContent.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
